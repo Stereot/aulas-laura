@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2342A8">
+<meta name="robots" content="noindex">
+<title>Aulas com Laura (demonstração)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F4B62C'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial' font-weight='700' font-size='42' fill='%2314213D'%3Eñ%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#EEF2F8;--card:#fff;--line:#D3DBE8;--ink:#14213D;--mut:#55617A;--azul:#2342A8;--azul-s:#E3E9FA;--sol:#F4B62C;--sol-s:#FDF1D0;--falta:#B3261E;--r:12px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+h1:focus{outline:none}
+p,ul{margin:0;padding:0}
+h1{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:24px 0 8px}
+h2{font-size:16px;font-weight:800;margin:32px 0 8px}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+.wrap.com-barra{padding-bottom:calc(184px + env(safe-area-inset-bottom))}
+/* topo */
+header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding-top:env(safe-area-inset-top)}
+.topo{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.logo{width:40px;height:40px;border-radius:var(--r);background:var(--sol);color:var(--ink);display:grid;place-items:center;font-size:28px;font-weight:800;line-height:1;padding-bottom:4px;flex:none}
+.marca{font-weight:800;font-size:16px;line-height:1.2}
+.marca small{display:block;font-weight:400;font-size:12px;color:#CBD6F7}
+.modo{margin-left:auto;display:flex;background:#182F7C;border-radius:999px;padding:4px}
+.modo button{border:0;background:none;color:#CBD6F7;font-size:14px;font-weight:600;border-radius:999px;padding:0 12px;min-height:40px}
+.modo button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.azulejo{height:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M0 0h8a8 8 0 0 1-8 8zM16 0v8a8 8 0 0 1-8-8zM0 16V8a8 8 0 0 1 8 8zM16 16H8a8 8 0 0 1 8-8z' fill='%232342A8'/%3E%3Cpath d='M8 5l3 3-3 3-3-3z' fill='%23F4B62C'/%3E%3C/svg%3E") center/16px}
+.demo{background:var(--sol-s);font-size:12px;text-align:center;padding:4px 16px;color:var(--ink)}
+/* navegação */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:520px;margin:0 auto;display:flex}
+nav button{flex:1;border:0;background:none;min-height:64px;font-size:12px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button[aria-current=page]{color:var(--azul);box-shadow:inset 0 3px var(--azul)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* blocos */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.lista{display:flex;flex-direction:column;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:var(--r);min-height:52px;padding:8px 16px;font-weight:800;background:var(--azul);color:#fff;text-decoration:none;text-align:center}
+.btn:disabled{background:#C3CCDC;color:#4A556C;cursor:default}
+.btn.claro{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.perigo{background:var(--card);color:var(--falta);border:1px solid var(--line);font-weight:600}
+.link{border:0;background:none;color:var(--azul);font-weight:600;font-size:14px;min-height:44px;padding:0 8px;margin:0 -8px;text-decoration:underline;text-underline-offset:3px}
+.par{display:flex;gap:8px}.par>*{flex:1}
+.pilha{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.tag{display:inline-flex;align-items:center;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tag.online{background:var(--azul-s);color:var(--azul)}.tag.presencial{background:var(--sol);color:var(--ink)}
+.tag.neutra{background:var(--bg);color:var(--mut)}.tag.falta{background:#FBE4E2;color:var(--falta)}.tag.veio{background:var(--ink);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+/* próxima aula */
+.prox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.prox .cor{padding:16px;background:var(--azul);color:#fff}.prox.presencial .cor{background:var(--sol);color:var(--ink)}
+.prox .hora{font-size:48px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:4px}
+.prox .onde{padding:16px}.prox .onde b{overflow-wrap:anywhere}
+/* aula na lista */
+.aula{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;min-height:64px;align-items:center}
+.aula .h{width:56px;flex:none;font-weight:800}
+.aula .h.larga{width:72px;white-space:nowrap}
+.aula .h small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.aula .f{width:4px;align-self:stretch;border-radius:999px;background:var(--azul);flex:none}.aula .f.presencial{background:var(--sol)}
+.aula .g{flex:1;min-width:0}.aula .g b{display:block;overflow-wrap:anywhere}
+.aula.off{background:none;border-style:dashed}.aula.off .g b{text-decoration:line-through;font-weight:600}.aula.off .f{background:var(--line)}
+.aula .seta{color:var(--mut);width:16px}
+.vaga{border:1px dashed #A9B6CC;border-radius:var(--r);padding:12px 16px;color:var(--mut);font-size:14px}
+/* dias e horas */
+.dias{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:4px 16px 8px;scrollbar-width:none}.dias::-webkit-scrollbar{display:none}
+.dia{flex:none;width:56px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:8px 0;text-align:center;min-height:72px}
+.dia span{display:block;font-size:12px;color:var(--mut);font-weight:600}.dia b{font-size:20px;display:block;line-height:1.2}
+.dia i{display:block;width:16px;height:4px;border-radius:999px;margin:4px auto 0;background:transparent}.dia.tem i{background:var(--sol)}
+.dia:disabled{background:none;border-style:dashed;color:var(--mut);cursor:default}
+.dia[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.dia[aria-pressed=true] span{color:#CBD6F7}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.horas button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);min-height:48px;font-weight:600}
+.horas button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.seg{display:flex;gap:8px;margin-top:16px}
+.seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:var(--r);min-height:52px;font-weight:600}
+.seg button[aria-pressed=true]{border-color:var(--azul);background:var(--azul-s)}
+.seg button.presencial[aria-pressed=true]{border-color:var(--sol);background:var(--sol-s)}
+.barra{position:fixed;left:0;right:0;bottom:calc(65px + env(safe-area-inset-bottom));z-index:5;background:var(--card);border-top:1px solid var(--line);padding:12px 16px}
+.barra div{max-width:488px;margin:0 auto}.barra p{font-size:14px;margin-bottom:8px;text-align:center}
+/* semana */
+.nav-sem{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.nav-sem button{width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);display:grid;place-items:center}
+.grade{display:grid;grid-template-columns:32px 1fr;margin-top:8px}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
+.cab{border:0;background:none;padding:4px 0;text-align:center;font-size:12px;color:var(--mut);font-weight:600;min-height:48px}.cab b{display:block;font-size:16px;color:var(--ink)}
+.cab.hoje b{background:var(--ink);color:#fff;border-radius:999px;width:28px;margin:0 auto}
+.col{position:relative;background:#DEE5F0;border-radius:4px;overflow:hidden}
+.col .aberto{position:absolute;left:0;right:0;background:var(--card)}
+.col .ln{position:absolute;left:0;right:0;border-top:1px solid var(--bg)}
+.col .agora{position:absolute;left:0;right:0;border-top:2px solid var(--falta);z-index:2}
+.bl{position:absolute;left:1px;right:1px;border:0;border-radius:4px;background:var(--azul);color:#fff;font-size:12px;font-weight:600;padding:4px 2px;overflow:hidden;text-align:center;line-height:1.2;display:flex;flex-direction:column;align-items:center}
+.bl.presencial{background:var(--sol);color:var(--ink)}.bl:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+.eixo{position:relative;font-size:12px;color:var(--mut)}.eixo span{position:absolute;transform:translateY(-50%)}
+.legenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:12px;color:var(--mut)}.legenda span{display:flex;align-items:center;gap:4px}.legenda i{width:12px;height:12px;border-radius:4px;border:1px solid var(--line)}
+/* formulários */
+.campo{margin-top:16px;display:flex;flex-direction:column;gap:4px}.campo label,.rot{font-size:14px;font-weight:600}
+input,select{font-size:16px;border:1px solid #8995AC;border-radius:var(--r);padding:8px 12px;min-height:48px;background:var(--card);width:100%;min-width:0}
+.faixa{display:flex;align-items:center;gap:8px;margin-top:8px}.faixa select{flex:1}
+.ico{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--mut);flex:none}
+.ln-dia{padding:16px 0;border-bottom:1px solid var(--line)}.ln-dia:first-child{padding-top:0}.ln-dia:last-child{border:0;padding-bottom:0}
+.ln-dia .cabeca{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.liga{position:relative;width:52px;height:32px;border:0;border-radius:999px;background:#8995AC;flex:none}.liga::after{content:"";position:absolute;width:24px;height:24px;border-radius:999px;background:#fff;left:4px;top:4px}
+.liga::before{content:"";position:absolute;inset:-6px}
+.liga[aria-checked=true]{background:var(--azul)}.liga[aria-checked=true]::after{left:24px}
+.nota{background:var(--sol-s);border-radius:var(--r);padding:12px 16px;font-size:14px;margin-top:8px}
+.erro{color:var(--falta);font-size:14px;font-weight:600;margin-top:8px}.erro:empty{display:none}
+/* cobrança */
+.total{font-size:48px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.conta{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.conta:first-child{padding-top:0}.conta:last-child{border:0;padding-bottom:0}
+.conta .g{flex:1;min-width:0}.conta .g b{display:block}
+.mini{border:1px solid var(--azul);color:var(--azul);background:var(--card);border-radius:var(--r);min-height:44px;padding:0 12px;font-size:14px;font-weight:600;flex:none}
+.pecas{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.pecas i{width:24px;height:12px;border-radius:4px;border:2px solid var(--azul)}.pecas i.cheia{background:var(--azul)}
+.tag.aviso{background:var(--sol-s);color:var(--ink);border:1px solid var(--sol)}
+.filtros{display:flex;gap:8px;overflow-x:auto;margin:8px -16px 0;padding:4px 16px;scrollbar-width:none}.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 16px;font-size:14px;font-weight:600}.filtros button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg.tres button{font-size:14px;padding:0 4px}
+/* folha */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:88dvh;border-radius:var(--r) var(--r) 0 0;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(20,33,61,.55)}
+.folha{padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.folha .fecha{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.folha h1{margin:8px 0;font-size:20px}
+.msg{background:var(--bg);border-radius:var(--r);padding:12px 16px;font-size:14px;margin-top:8px;white-space:pre-line;overflow-wrap:anywhere}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:488px;margin:0 auto;background:var(--ink);color:#fff;border-radius:var(--r);padding:12px 16px;font-size:14px;opacity:0;visibility:hidden;transition:.2s;z-index:9;pointer-events:none}
+#toast.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo"><div class="logo" aria-hidden="true">ñ</div><div class="marca">Aulas com Laura<small>Espanhol particular</small></div>
+    <div class="modo" role="group" aria-label="Ver como"><button data-a="modo" data-v="aluno">Aluno</button><button data-a="modo" data-v="prof">Laura</button></div></div>
+  <div class="azulejo" aria-hidden="true"></div>
+  <div class="demo"><b>Demonstração:</b> dados inventados, só neste aparelho</div>
+</header>
+<main class="wrap" id="app"></main>
+<div id="barra"></div>
+<nav aria-label="Telas"><div id="nav"></div></nav>
+<dialog id="folha" aria-labelledby="tf"><div class="folha" id="fc"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="regras.js"></script>
+<script>
+const R = Regras, $ = s => document.querySelector(s), KEY = 'aulas-laura-demo-v2';
+const SEM = ['dom','seg','ter','qua','qui','sex','sáb'], SEML = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const TODA = ['Todo domingo','Toda segunda','Toda terça','Toda quarta','Toda quinta','Toda sexta','Todo sábado'];
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+const ag = R.agoraReal, hoje = () => ag().data, cap = s => s[0].toUpperCase() + s.slice(1);
+const curta = d => { const o = R.obj(d); return SEM[o.getDay()] + ', ' + o.getDate() + ' ' + MES[o.getMonth()]; };
+const quando = d => d === hoje() ? 'hoje' : d === R.mais(hoje(), 1) ? 'amanhã' : curta(d);
+const MODO = {online:'Online', presencial:'Presencial'};
+const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+
+const I = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  casa: I('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>'), mais: I('<path d="M12 5v14M5 12h14"/>'), hoje: I('<path d="M4 6h16M4 12h16M4 18h10"/>'),
+  sem: I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v11M15 10v11M8 3v4M16 3v4"/>'), gente: I('<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M19 15c2 1 3 3 3 6"/>'),
+  din: I('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>'), rel: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), x: I('<path d="M6 6l12 12M18 6L6 18"/>'), esq: I('<path d="M15 5l-7 7 7 7"/>'), dir: I('<path d="M9 5l7 7-7 7"/>'),
+  video: I('<rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l7-4v10l-7-4"/>'), local: I('<path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'), zap: I('<path d="M4 20l1.5-4.5A8 8 0 1112 20a8 8 0 01-3.700-1z"/>')
+};
+
+/* ---------- dados ---------- */
+let D;
+const ler = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 2 && d.cfg && Array.isArray(d.aulas)) return d; } catch (e) {} return null; };
+const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { toast('Este navegador não deixou salvar. Os dados somem ao fechar.'); } };
+/* Sem mexida, os exemplos são refeitos a cada dia para nunca envelhecer. Se alguém mexeu, ficam como estão. */
+D = ler(); if (!D || (!D.mexido && D.geradoEm !== hoje())) { D = R.exemplo(ag()); salvar(); }
+/* Relê antes de gravar: se outra aba marcou o horário, a regra enxerga. */
+const muda = f => { D = ler() || D; const r = f(); if (!r || !r.erro) { D.mexido = true; salvar(); } return r; };
+const nome = id => (D.alunos.find(a => a.id === id) || {nome:'Aluno'}).nome;
+
+const S = {modo:'aluno', tela:'aulas', alunoId:D.alunos[0].id, dia:hoje(), semana:0, pick:null, busca:'', filtro:'todos'};
+const novaEscolha = (o = {}) => S.pick = {modo:'online', data:null, ini:null, remarcar:null, alunoId:S.alunoId, ...o};
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3500); }
+
+const din = v => 'R$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits:2});
+const MESL = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const mesNome = m => cap(MESL[+m.slice(5) - 1]) + (m.slice(0, 4) === hoje().slice(0, 4) ? '' : ' de ' + m.slice(0, 4));
+const PLANO = {avulsa:'Aula avulsa', pacote:'Pacote', mes:'Mês'}, planoDe = id => R.planoEm(D, id, hoje());
+const COBR = {paga:['veio','Paga'], apagar:['aviso','A pagar'], naocobrada:['neutra','Não cobrada'], pacote:['neutra','Pacote'], mes:['neutra','Mensal']};
+const tcobr = a => { const c = COBR[R.situacaoAula(D, a)]; return c ? `<span class="tag ${c[0]}">${c[1]}</span>` : ''; };
+const nAulas = n => plural(n, 'aula', 'aulas');
+function textoSaldo(x, voce) {
+  if (x.aviso === 'sem') return 'Nenhum pacote registrado ainda.';
+  if (x.aviso === 'passou') return `${nAulas(-x.saldo)} além do pacote. Entra no próximo.`;
+  if (x.aviso === 'zerou') return `O pacote acabou.${voce ? ' Combine o próximo com a Laura.' : ''}`;
+  if (x.aviso === 'acabando') return `${x.saldo === 1 ? 'Resta só 1 aula' : 'Restam só ' + x.saldo + ' aulas'} no pacote.`;
+  return `${x.saldo === 1 ? 'Resta 1 aula' : 'Restam ' + x.saldo + ' aulas'} no pacote.`;
+}
+const pecas = x => x.saldo > 0 && x.saldo <= 24 ? `<div class="pecas" aria-hidden="true">${'<i class="cheia"></i>'.repeat(x.saldo)}</div>` : '';
+const STMES = {pago:['veio','Pago'], aberto:['aviso','Em aberto'], vencido:['falta','Vencido'], dispensado:['neutra','Não cobrado']};
+
+/* ---------- pedaços ---------- */
+const tag = m => `<span class="tag ${m}">${MODO[m]}</span>`;
+function linha(a, quem) {
+  const off = a.st !== 'marcada', c = R.comecou(a, ag());
+  const t = [tag(a.modo)];
+  if (off) t.unshift('<span class="tag neutra">Cancelada, vaga livre</span>');
+  else if (a.fixa) t.push('<span class="tag neutra">Horário fixo</span>'); else if (a.deFixo) t.push('<span class="tag neutra">Remarcada nesta semana</span>');
+  if (a.presenca) t.push(a.presenca === 'veio' ? '<span class="tag veio">Veio</span>' : '<span class="tag falta">Faltou</span>');
+  else if (!off && c && S.modo === 'prof') t.push('<span class="tag falta">Marcar presença</span>');
+  if (!(off && !D.lanc[a.id]) && ['paga','apagar','naocobrada'].includes(R.situacaoAula(D, a))) t.push(tcobr(a));
+  const dentro = `<span class="h num ${quem ? '' : 'larga'}">${hm(a.ini)}<small>${quem ? a.dur + ' min' : esc(quando(a.data))}</small></span><span class="f ${a.modo}"></span><span class="g"><b>${esc(quem || 'Aula de espanhol')}</b><span class="tags">${t.join('')}</span></span>`;
+  return off ? `<div class="aula off">${dentro}</div>` : `<button class="aula" data-a="aula" data-id="${a.id}">${dentro}<span class="seta">${ICO.dir}</span></button>`;
+}
+function tiraDias(de, n, sel, cls, trava) {
+  return `<div class="dias">${Array.from({length:n}, (_, k) => { const d = R.mais(de, k), o = R.obj(d), t = cls(d), novoMes = k && o.getDate() === 1;
+    return `<button class="dia ${t ? 'tem' : ''}" data-a="dia" data-v="${d}" aria-pressed="${d === sel}" aria-label="${curta(d)}${t ? '' : trava ? ', sem horário livre' : ', sem aula'}" ${trava && !t ? 'disabled' : ''}><span>${d === hoje() ? 'hoje' : novoMes ? MES[o.getMonth()] : SEM[o.getDay()]}</span><b class="num">${o.getDate()}</b><i></i></button>`; }).join('')}</div>`;
+}
+
+/* ---------- aluno ---------- */
+function tAulas() {
+  const l = R.periodo(D, hoje(), 29, true).filter(a => a.alunoId === S.alunoId && (a.data > hoje() || a.ini + a.dur > ag().min));
+  const p = l.find(a => a.st === 'marcada'), resto = l.filter(a => a !== p), fx = D.fixos.filter(f => f.alunoId === S.alunoId && !f.ate);
+  return `<button class="link" data-a="trocar">Você está vendo como ${esc(nome(S.alunoId))}. Trocar</button>
+  <h1 style="margin-top:8px" tabindex="-1">¡Hola, ${esc(nome(S.alunoId))}!</h1>
+  ${p ? `<p class="mut" style="margin-bottom:16px">Sua próxima aula:</p>
+  <section class="prox ${p.modo}"><div class="cor"><b>${esc(cap(quando(p.data)))}</b><div class="hora num">${hm(p.ini)}</div><p class="sm" style="margin-top:8px">${p.dur} min, ${p.modo === 'online' ? 'online' : 'presencial'}</p></div>
+    <div class="onde">${onde(p)}<div class="par" style="margin-top:16px"><button class="btn claro" data-a="remarcar" data-id="${p.id}">Remarcar</button><button class="btn perigo" data-a="cancelar" data-id="${p.id}">Cancelar</button></div></div></section>`
+  : `<div class="card"><b>Você não tem aula marcada.</b><p class="sm mut" style="margin:4px 0 16px">Veja os horários que a Laura liberou.</p><button class="btn" data-a="tela" data-v="marcar">Marcar aula</button></div>`}
+  ${fx.length ? `<h2>Seu horário fixo</h2><div class="card">${fx.map(f => `<p><b>${TODA[f.dow]} às ${hm(f.ini)}</b> <span class="mut">${MODO[f.modo].toLowerCase()}</span></p>`).join('')}<p class="sm mut" style="margin-top:4px">Já está reservado. Se remarcar ou cancelar, muda só aquela semana.</p></div>` : ''}
+  <h2>Seu plano</h2>${meuPlano(S.alunoId)}
+  ${resto.length ? `<h2>Próximas 4 semanas</h2><div class="lista">${resto.map(a => linha(a)).join('')}</div>` : ''}`;
+}
+function meuPlano(id) {
+  const pl = planoDe(id), pend = R.pendencias(D, ag()).filter(p => p.alunoId === id), x = R.saldo(D, id); let h;
+  if (pl === 'pacote') h = `<b>Pacote de aulas</b><p class="${x.aviso ? 'nota' : ''}" ${x.aviso ? '' : 'style="margin-top:4px"'}>${textoSaldo(x, true)}</p>${pecas(x)}`;
+  else if (pl === 'mes') { const m = R.meses(D, id, ag()).at(-1), c = STMES[m.st]; h = `<b>Mensal</b><p style="margin-top:4px">${mesNome(m.mes)} <span class="tag ${c[0]}">${c[1]}</span></p>${m.pago || m.st === 'dispensado' ? '' : `<p class="sm mut" style="margin-top:4px">${m.st === 'vencido' ? 'Venceu' : 'Vence'} em ${esc(curta(m.venc))}.</p>`}`; }
+  else { const n = pend.filter(p => p.tipo === 'aula').length; h = `<b>Aula avulsa</b><p style="margin-top:4px">${n ? plural(n, 'aula feita está', 'aulas feitas estão') + ' a pagar.' : 'Nenhuma aula feita em aberto.'}</p>`; }
+  return `<div class="card">${h}<p class="xs mut" style="margin-top:8px">O pagamento é combinado direto com a Laura. Aqui é só o controle.</p><button class="link" data-a="plano" data-id="${id}">Ver histórico</button></div>`;
+}
+function onde(a) {
+  return a.modo === 'online' ? `<p class="sm mut">Link da aula</p><b class="sm">${esc(D.cfg.link || 'A Laura ainda não informou o link')}</b>${D.cfg.link ? `<button class="btn" style="margin-top:12px" data-a="entrar">${ICO.video} Entrar na aula</button>` : ''}`
+    : `<p class="sm mut">Local da aula</p><b style="display:flex;gap:8px;align-items:center">${ICO.local}${esc(D.cfg.local || 'A Laura ainda não informou o local')}</b>`;
+}
+function tMarcar() {
+  const p = S.pick || novaEscolha(), orig = p.remarcar && R.acha(D, p.remarcar), prof = S.modo === 'prof';
+  const conta = {}; for (let k = 0; k < 28; k++) { const d = R.mais(hoje(), k); conta[d] = R.livres(D, d, p.modo, ag(), p.remarcar).length; }
+  if (!p.data || !conta[p.data]) { p.data = Object.keys(conta).find(d => conta[d] && (!orig || d >= orig.data)) || Object.keys(conta).find(d => conta[d]) || null; }
+  const l = p.data ? R.livres(D, p.data, p.modo, ag(), p.remarcar) : []; if (!l.includes(p.ini)) p.ini = null;
+  const g = [['Manhã', l.filter(m => m < 720)], ['Tarde', l.filter(m => m >= 720 && m < 1080)], ['Noite', l.filter(m => m >= 1080)]].filter(x => x[1].length);
+  $('#barra').innerHTML = `<div class="barra"><div><p>${p.ini === null ? 'Escolha um horário' : `<b>${esc(cap(quando(p.data)))} às ${hm(p.ini)}</b>, ${MODO[p.modo].toLowerCase()}, ${orig ? orig.dur : D.cfg.dur} min`}</p><button class="btn" data-a="confirmar" ${p.ini === null ? 'disabled' : ''}>${orig ? 'Mudar para este horário' : 'Marcar aula'}</button></div></div>`;
+  return `<h1 tabindex="-1">${orig ? 'Remarcar aula' : prof ? 'Marcar para ' + esc(nome(p.alunoId)) : 'Marcar aula'}</h1>
+  ${orig ? `<div class="nota">${prof ? esc(nome(orig.alunoId)) + ': ' : ''}de <b>${esc(quando(orig.data))} às ${hm(orig.ini)}</b> para…${orig.fixa ? ' Muda só esta semana, o horário fixo continua.' : ''}</div>` : '<p class="mut">Só aparecem os horários livres.</p>'}
+  ${orig || prof ? `<button class="link" data-a="desistir">Voltar sem ${orig ? 'mudar' : 'marcar'}</button>` : ''}
+  <div class="seg" role="group" aria-label="Tipo de aula" style="${orig || prof ? 'margin-top:0' : ''}">${['online','presencial'].map(m => `<button class="${m}" data-a="pmodo" data-v="${m}" aria-pressed="${p.modo === m}">${m === 'online' ? ICO.video : ICO.local}${MODO[m]}</button>`).join('')}</div>
+  ${p.modo === 'presencial' ? `<p class="sm mut" style="margin-top:8px">Em ${esc(D.cfg.local || 'local a combinar')}</p>` : ''}
+  ${tiraDias(hoje(), 28, p.data, d => conta[d], true)}
+  ${g.map(([t, hs]) => `<h2 style="margin-top:16px">${t}</h2><div class="horas num">${hs.map(m => `<button data-a="hora" data-v="${m}" aria-pressed="${p.ini === m}">${hm(m)}</button>`).join('')}</div>`).join('') || '<div class="card" style="margin-top:16px">Nenhum horário livre nas próximas 4 semanas.</div>'}`;
+}
+
+/* ---------- professora ---------- */
+function tHoje() {
+  const d = S.dia, l = R.aulasDoDia(D, d, true), at = l.filter(a => a.st === 'marcada'), bl = R.bloqueada(D, d);
+  const v = R.livres(D, d, 'online', ag()), pend = R.periodo(D, R.mais(hoje(), -7), 7).filter(a => !a.presenca);
+  const blocos = v.reduce((o, m) => { const u = o[o.length-1]; if (u && m <= u[1] + D.cfg.intervalo) u[1] = m + D.cfg.dur; else o.push([m, m + D.cfg.dur]); return o; }, []);
+  const prox = d === hoje() && at.find(a => a.ini + a.dur > ag().min);
+  const velho = D.geradoEm < R.mais(hoje(), -7);
+  return `${velho ? '<div class="nota" style="margin-top:16px">Estes exemplos já têm mais de uma semana. Para ver a agenda cheia de novo, <button class="link" style="min-height:0;padding:0;margin:0" data-a="zerar">restaure os dados</button>.</div>' : ''}<h1 tabindex="-1">${d === hoje() ? 'Hoje' : esc(cap(quando(d)))}: ${at.length ? plural(at.length, 'aula', 'aulas') : 'sem aulas'}</h1>
+  <p class="mut">${prox ? `${prox.ini <= ag().min ? 'Agora' : 'A próxima é às ' + hm(prox.ini)}: ${esc(nome(prox.alunoId))}, ${MODO[prox.modo].toLowerCase()}.` : bl ? 'Data bloqueada para novas marcações.' : esc(curta(d))}</p>
+  ${tiraDias(hoje(), 14, d, x => R.aulasDoDia(D, x).length)}
+  ${bl && at.length ? '<div class="nota">Esta data está bloqueada, mas estas aulas já estavam marcadas. Cancele ou remarque uma a uma se não for dar aula.</div>' : ''}
+  <div class="lista" style="margin-top:8px">${l.map(a => linha(a, nome(a.alunoId))).join('')}
+  ${blocos.length ? `<div class="vaga"><b>Livre para marcar</b><br><span class="num">${blocos.map(([a, b]) => hm(a) + ' a ' + hm(b)).join(' · ')}</span></div>` : `<div class="vaga">${bl ? 'Bloqueado: ninguém consegue marcar neste dia.' : 'Sem horário livre neste dia.'}</div>`}</div>
+  ${pend.length ? `<h2>Falta marcar presença</h2><div class="lista">${pend.map(a => `<div class="card"><b>${esc(nome(a.alunoId))}</b><p class="sm mut">${esc(curta(a.data))} às ${hm(a.ini)}</p><div class="par" style="margin-top:8px"><button class="btn claro" data-a="pres" data-id="${a.id}" data-v="veio">Veio</button><button class="btn claro" data-a="pres" data-id="${a.id}" data-v="falta">Faltou</button></div></div>`).join('')}</div>` : ''}`;
+}
+function tSemana() {
+  const seg = R.mais(hoje(), -((R.dow(hoje()) + 6) % 7) + S.semana * 7), n = R.agoraReal(); let ds = Array.from({length:7}, (_, k) => R.mais(seg, k));
+  const todas = R.periodo(D, seg, 7); if (!D.disp[0].length && !todas.some(a => R.dow(a.data) === 0)) ds = ds.slice(0, 6);
+  const fs = ds.flatMap(d => D.disp[R.dow(d)]); const lo = Math.floor(Math.min(480, ...fs.map(f => f[0]), ...todas.map(a => a.ini)) / 60) * 60, hi = Math.ceil(Math.max(1080, ...fs.map(f => f[1]), ...todas.map(a => a.ini + a.dur)) / 60) * 60;
+  const Y = m => (m - lo) * 1.15, alt = Y(hi), hs = []; for (let m = lo; m < hi; m += 60) hs.push(m);
+  const on = todas.filter(a => a.modo === 'online').length;
+  return `<h1 tabindex="-1">Semana</h1><p class="mut">${plural(todas.length, 'aula', 'aulas')}: ${on} online, ${plural(todas.length - on, 'presencial', 'presenciais')}</p>
+  <div class="nav-sem"><button data-a="sem" data-v="-1" aria-label="Semana anterior">${ICO.esq}</button><b>${S.semana === 0 ? 'Esta semana' : curta(ds[0]).split(', ')[1] + ' a ' + curta(ds[ds.length-1]).split(', ')[1]}</b><button data-a="sem" data-v="1" aria-label="Próxima semana">${ICO.dir}</button></div>
+  <div class="grade"><div></div><div class="cols">${ds.map(d => `<button class="cab ${d === hoje() ? 'hoje' : ''}" data-a="abredia" data-v="${d}" ${d < hoje() || d > R.mais(hoje(), 13) ? 'disabled' : ''}>${SEM[R.dow(d)]}<b class="num">${R.obj(d).getDate()}</b></button>`).join('')}</div>
+  <div class="eixo num" style="height:${alt}px">${hs.map((m, i) => i ? `<span style="top:${Y(m)}px">${m/60}h</span>` : '').join('')}</div>
+  <div class="cols" style="height:${alt}px">${ds.map(d => `<div class="col">${R.bloqueada(D, d) ? '' : D.disp[R.dow(d)].map(([a, b]) => `<div class="aberto" style="top:${Y(a)}px;height:${Y(b)-Y(a)}px"></div>`).join('')}${hs.map(m => `<div class="ln" style="top:${Y(m)}px"></div>`).join('')}
+    ${todas.filter(a => a.data === d).map(a => `<button class="bl ${a.modo}" style="top:${Y(a.ini)}px;height:${a.dur*1.15-1}px" data-a="aula" data-id="${a.id}" aria-label="${esc(nome(a.alunoId))}, ${curta(d)}, ${hm(a.ini)}, ${MODO[a.modo]}"><span>${esc(nome(a.alunoId).split(' ')[0])}</span><span class="num">${hm(a.ini)}</span></button>`).join('')}
+    ${d === n.data && n.min > lo && n.min < hi ? `<div class="agora" style="top:${Y(n.min)}px"></div>` : ''}</div>`).join('')}</div></div>
+  <div class="legenda"><span><i style="background:var(--azul)"></i>Online</span><span><i style="background:var(--sol)"></i>Presencial</span><span><i style="background:#fff"></i>Liberado</span><span><i style="background:#DEE5F0"></i>Fechado</span></div>`;
+}
+const semAcento = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const FILTROS = [['todos','Todos'],['fixo','Horário fixo'],['livre','Marca quando quer'],['apagar','A pagar'],['acabando','Pacote no fim'],['avulsa','Avulsa'],['pacote','Pacote'],['mes','Mês']];
+function resumoPlano(id) {
+  const pl = planoDe(id), x = R.saldo(D, id), t = [`<span class="tag neutra">${PLANO[pl]}</span>`];
+  if (pl === 'pacote') t.push(`<span class="tag ${x.aviso === 'zerou' || x.aviso === 'passou' ? 'falta' : x.aviso ? 'aviso' : 'neutra'}">${x.aviso === 'sem' ? 'Sem pacote' : x.saldo < 0 ? nAulas(-x.saldo) + ' além' : x.saldo === 0 ? 'Acabou' : 'Saldo: ' + nAulas(x.saldo)}</span>`);
+  if (pl === 'mes') { const c = STMES[R.meses(D, id, ag()).at(-1).st]; t.push(`<span class="tag ${c[0]}">${c[1]}</span>`); }
+  const n = R.pendencias(D, ag()).filter(p => p.alunoId === id && p.tipo !== 'mes').length; if (n) t.push('<span class="tag aviso">A pagar</span>');
+  return `<span class="tags">${t.join('')}</span>`;
+}
+function listaAlunos() {
+  const dev = new Set(R.pendencias(D, ag()).map(p => p.alunoId)), q = semAcento(S.busca.trim()), f = S.filtro;
+  const l = D.alunos.filter(a => { if (q && !semAcento(a.nome).includes(q)) return false; const fx = D.fixos.some(x => x.alunoId === a.id && !x.ate), pl = planoDe(a.id);
+    return f === 'todos' || (f === 'fixo' ? fx : f === 'livre' ? !fx : f === 'apagar' ? dev.has(a.id) : f === 'acabando' ? pl === 'pacote' && !!R.saldo(D, a.id).aviso : pl === f); }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  return `<p class="sm mut" role="status" style="margin:16px 0 8px">${plural(l.length, 'aluno', 'alunos')}</p><div class="lista">${l.map(a => { const fx = D.fixos.filter(x => x.alunoId === a.id && !x.ate).sort((x, y) => (x.dow+6)%7 - (y.dow+6)%7);
+    return `<button class="aula" data-a="aluno" data-id="${a.id}"><span class="g"><b>${esc(a.nome)}</b><span class="sm mut">${fx.length ? fx.map(x => TODA[x.dow] + ' às ' + hm(x.ini)).join('<br>') : 'Marca quando quer'}</span>${resumoPlano(a.id)}</span><span class="seta">${ICO.dir}</span></button>`; }).join('') || '<div class="card">Ninguém com esse nome ou filtro.</div>'}</div>`;
+}
+function tAlunos() {
+  return `<h1 tabindex="-1">Alunos</h1><p class="mut" style="margin-bottom:16px">Todos os nomes são inventados.</p>
+  <button class="btn" data-a="novoaluno">${ICO.mais} Cadastrar aluno</button>
+  <div class="campo"><label for="busca">Buscar pelo nome</label><input id="busca" type="search" data-c="busca" autocomplete="off" value="${esc(S.busca)}"></div>
+  <div class="filtros" role="group" aria-label="Filtrar">${FILTROS.map(([v, n]) => `<button data-a="filtro" data-v="${v}" aria-pressed="${S.filtro === v}">${n}</button>`).join('')}</div>
+  <div id="listaal">${listaAlunos()}</div>`;
+}
+/* ---------- cobrança (controle manual) ---------- */
+const tituloPend = p => p.tipo === 'mes' ? `${mesNome(p.mes)}, ${p.vencido ? 'venceu' : 'vence'} ${curta(p.data)}` : p.tipo === 'pacote' ? `Pacote de ${nAulas(p.n)}` : `Aula de ${curta(p.data)}${p.motivo === 'falta' ? ' (faltou)' : p.motivo === 'tardio' ? ' (cancelou em cima da hora)' : ''}`;
+function tCobranca() {
+  const l = R.pendencias(D, ag()), tot = l.reduce((t, p) => t + p.valor, 0), grupos = {}; l.forEach(p => (grupos[p.alunoId] = grupos[p.alunoId] || []).push(p));
+  const fim = D.alunos.filter(a => planoDe(a.id) === 'pacote').map(a => ({a, x:R.saldo(D, a.id)})).filter(o => o.x.aviso).sort((p, q) => p.x.saldo - q.x.saldo);
+  const num = (k, rot, min, max) => `<div class="campo"><label for="c-${k}">${rot}</label><input id="c-${k}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${k === 'pacoteN' ? 1 : 'any'}" data-c="cfgn" data-k="${k}" value="${D.cfg[k]}"></div>`;
+  const sel = (k, rot, ops) => `<div class="campo"><label for="c-${k}">${rot}</label><select id="c-${k}" data-c="cfg" data-k="${k}">${ops.map(([v, n]) => `<option value="${v}" ${D.cfg[k] === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>`;
+  return `<h1 tabindex="-1">Cobrança</h1><p class="mut">Só controle: o app não recebe nem cobra. Você marca quando o aluno pagar.</p>
+  <div class="card" style="margin-top:16px"><p class="sm mut">A receber</p><div class="total num">${din(tot)}</div><p class="sm mut" style="margin-top:8px">${plural(Object.keys(grupos).length, 'aluno', 'alunos')}. Valores de exemplo.</p></div>
+  ${fim.length ? `<h2>Pacotes no fim</h2><div class="lista">${fim.map(({a, x}) => `<button class="aula" data-a="plano" data-id="${a.id}"><span class="g"><b>${esc(a.nome)}</b><span class="sm">${textoSaldo(x)}</span></span><span class="seta">${ICO.dir}</span></button>`).join('')}</div>` : ''}
+  <h2>Em aberto</h2>${l.length ? `<div class="lista">${Object.entries(grupos).map(([id, ps]) => `<div class="card"><button class="link" style="font-size:16px;min-height:32px;margin-bottom:4px" data-a="plano" data-id="${id}">${esc(nome(id))}</button>${ps.map(p => `<div class="conta"><span class="g"><b class="num">${din(p.valor)}</b><span class="sm mut">${esc(tituloPend(p))}</span></span><button class="mini" data-a="pagar" data-t="${p.tipo}" data-id="${p.id}" aria-label="Marcar como pago: ${esc(nome(id))}, ${esc(tituloPend(p))}">Marcar pago</button></div>`).join('')}</div>`).join('')}</div>` : '<div class="card">Tudo pago por aqui.</div>'}
+  <h2>Regras de cobrança</h2><div class="card"><p class="nota" style="margin:0">Tudo aqui é exemplo. A Laura é quem define.</p>
+    ${num('valorAvulsa', 'Aula avulsa (R$)', 0, 99999)}${num('pacoteN', 'Aulas em cada pacote', 1, 100)}${num('valorPacote', 'Valor do pacote (R$)', 0, 99999)}${num('valorMes', 'Valor do mês (R$)', 0, 99999)}
+    ${sel('vencDia', 'Dia de vencimento do mês', [1,5,10,15,20,25,28].map(d => [d, 'Dia ' + d]))}
+    ${sel('avisoSaldo', 'Avisar que o pacote está acabando quando restar', [1,2,3].map(n => [n, nAulas(n)]))}
+    ${sel('faltaCobra', 'Quando o aluno falta', [[1,'Conta como aula dada'],[0,'Não cobra']])}
+    ${sel('tardioCobra', 'Quando o aluno cancela depois do prazo', [[1,'Conta como aula dada'],[0,'Não cobra']])}
+    <p class="sm mut" style="margin-top:16px">O prazo para cancelar fica em Horários. Valor novo não muda aula nem pacote já lançado.</p></div>`;
+}
+function fPlano(id) {
+  const prof = S.modo === 'prof', al = D.alunos.find(a => a.id === id), pl = planoDe(id), x = R.saldo(D, id), ms = R.meses(D, id, ag()), pcs = D.pacotes.filter(p => p.alunoId === id), la = Object.entries(D.lanc).filter(([, e]) => e.alunoId === id);
+  const bt = (tipo, k, pago) => prof ? `<button class="mini" data-a="pagar" data-t="${tipo}" data-id="${k}" ${pago ? 'data-off="1"' : ''} data-volta="${id}">${pago ? 'Desfazer' : 'Marcar pago'}</button>` : '';
+  const st = p => `<span class="tag ${p ? 'veio' : 'aviso'}">${p ? 'Pago' : 'A pagar'}</span>`;
+  const ordem = l => l.sort((a, b) => a[0] < b[0] ? 1 : -1), pagtos = ordem([
+    ...ms.map(m => [m.venc, `<span class="g"><b>${mesNome(m.mes)}</b><span class="sm mut">${din(m.valor)}, ${m.pago ? 'pago em ' + curta(m.pagoEm) : 'vence ' + curta(m.venc)}</span><span class="tags"><span class="tag ${STMES[m.st][0]}">${STMES[m.st][1]}</span></span>${prof && !m.pago ? `<button class="link" data-a="${m.st === 'dispensado' ? 'pagar' : 'dispensar'}" ${m.st === 'dispensado' ? 'data-off="1"' : ''} data-t="mes" data-id="${m.id}" data-volta="${id}">${m.st === 'dispensado' ? 'Voltar a cobrar' : 'Não cobrar este mês'}</button>` : ''}</span>${m.st === 'dispensado' ? '' : bt('mes', m.id, m.pago)}`]),
+    ...pcs.map(p => [p.data, `<span class="g"><b>Pacote de ${nAulas(p.n)}</b><span class="sm mut">${din(p.valor)}, ${curta(p.data)}</span><span class="tags">${st(p.pago)}</span>${prof && !p.pago && x.saldo >= p.n ? `<button class="link" data-a="tirapacote" data-id="${p.id}" data-volta="${id}">Remover pacote</button>` : ''}</span>${bt('pacote', p.id, p.pago)}`])]), linhas = ordem([
+    ...la.map(([k, e]) => { const m = {veio:'Veio', falta:'Faltou', tardio:'Cancelou em cima da hora'}[e.motivo], ac = R.acha(D, k), solta = !e.motivo && (!ac || ac.st !== 'marcada' || ac.presenca === 'falta');
+      const det = e.tipo === 'pacote' ? '1 aula do pacote' : e.tipo === 'mes' ? 'incluída no mês' : din(e.valor);
+      return [e.data, `<span class="g"><b>Aula de ${curta(e.data)}</b><span class="sm mut">${m || (solta ? 'Paga, mas não aconteceu: combinar crédito ou devolução' : 'Paga antes da aula')}, ${det}</span>${e.tipo === 'avulsa' ? `<span class="tags">${st(e.pago)}</span>` : ''}${prof && !e.pago && e.tipo !== 'mes' && ['falta','tardio'].includes(e.motivo) ? `<button class="link" data-a="dispensar" data-t="aula" data-id="${k}" data-volta="${id}">${e.tipo === 'pacote' ? 'Devolver ao pacote' : 'Não cobrar'}</button>` : ''}</span>${e.tipo === 'avulsa' ? bt('aula', k, e.pago) : ''}`]; })
+  ]);
+  folha(prof ? 'Plano: ' + esc(al.nome) : 'Seu plano', `${prof ? `<div class="seg tres" role="group" aria-label="Forma de cobrança">${Object.entries(PLANO).map(([v, n]) => `<button data-a="trocaplano" data-v="${v}" data-id="${id}" aria-pressed="${pl === v}">${n}</button>`).join('')}</div><p class="sm mut" style="margin-top:8px">A troca vale a partir de hoje. O histórico não muda.</p>` : `<p><b>${PLANO[pl]}</b></p>`}
+  ${pl === 'pacote' || x.total || x.usadas ? `<div class="${x.aviso && pl === 'pacote' ? 'nota' : 'msg'}" style="margin-top:16px"><b>${textoSaldo(x, !prof)}</b>${pl !== 'pacote' && x.saldo > 0 ? '<br>Sobra do pacote anterior, continua guardada.' : ''}${pecas(x)}</div>` : ''}
+  ${prof && pl === 'pacote' ? `<div class="par" style="align-items:flex-end"><div class="campo"><label for="pn">Aulas</label><input id="pn" type="number" inputmode="numeric" min="1" max="100" value="${D.cfg.pacoteN}"></div><div class="campo"><label for="pv">Valor (R$)</label><input id="pv" type="number" inputmode="decimal" min="0" step="any" value="${D.cfg.valorPacote}"></div></div><p class="erro" id="perro" role="alert"></p><button class="btn" style="margin-top:8px" data-a="addpacote" data-id="${id}">Adicionar pacote</button>` : ''}
+  ${prof && pl === 'mes' ? `<div class="campo"><label for="pvd">Vence todo dia</label><select id="pvd" data-c="venc" data-id="${id}">${[1,5,10,15,20,25,28].map(d => `<option ${(al.venc || D.cfg.vencDia) === d ? 'selected' : ''}>${d}</option>`).join('')}</select></div>` : ''}
+  ${pagtos.length ? `<h2>${ms.length && pcs.length ? 'Meses e pacotes' : ms.length ? 'Meses' : 'Pacotes'}</h2>${pagtos.map(l => `<div class="conta">${l[1]}</div>`).join('')}` : ''}
+  <h2>Aulas</h2>${linhas.length ? linhas.map(l => `<div class="conta">${l[1]}</div>`).join('') : '<p class="mut">Nada lançado ainda. A aula entra aqui quando a presença é marcada.</p>'}
+  ${prof ? '' : '<p class="xs mut" style="margin-top:16px">O pagamento é combinado direto com a Laura. Valores de exemplo.</p>'}`);
+}
+const horasSel = (v, de, ate, nomeAcao, extra) => { const o = []; for (let m = de; m <= ate; m += 30) o.push(`<option value="${m}" ${m === v ? 'selected' : ''}>${hm(m)}</option>`); return `<select data-c="${nomeAcao}" ${extra}>${o.join('')}</select>`; };
+function tHorarios() {
+  const fora = w => R.periodo(D, hoje(), 28).filter(a => R.dow(a.data) === w && !R.comecou(a, ag()) && !R.dentro(D, a.data, a.ini, a.dur)).length;
+  const sel = (k, rot, ops) => `<div class="campo"><label for="c-${k}">${rot}</label><select id="c-${k}" data-c="cfg" data-k="${k}">${ops.map(([v, t]) => `<option value="${v}" ${D.cfg[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`;
+  return `<h1 tabindex="-1">Meus horários</h1><p class="mut" style="margin-bottom:16px">Os alunos só conseguem marcar dentro destes períodos. Aula já marcada nunca some quando você muda aqui.</p>
+  <div class="card">${[1,2,3,4,5,6,0].map(w => { const fs = D.disp[w], n = fora(w);
+    return `<div class="ln-dia"><div class="cabeca"><b id="d${w}">${SEML[w]}</b><button class="liga" role="switch" aria-checked="${!!fs.length}" aria-labelledby="d${w}" data-a="liga" data-w="${w}"></button></div>
+    ${fs.map((f, i) => `<div class="faixa num">${horasSel(f[0], 360, 1380, 'faixa', `data-w="${w}" data-i="${i}" data-p="0" aria-label="${SEML[w]}, começo"`)}<span>até</span>${horasSel(f[1], 390, 1410, 'faixa', `data-w="${w}" data-i="${i}" data-p="1" aria-label="${SEML[w]}, fim"`)}<button class="ico" data-a="tirafaixa" data-w="${w}" data-i="${i}" aria-label="Tirar período">${ICO.x}</button></div>`).join('')}
+    ${fs.length ? `<button class="link" data-a="maisfaixa" data-w="${w}">Adicionar período</button>` : '<p class="sm mut">Fechado</p>'}
+    ${n ? `<p class="nota">${plural(n, 'aula marcada fica', 'aulas marcadas ficam')} fora deste horário e ${n === 1 ? 'continua valendo' : 'continuam valendo'}.</p>` : ''}</div>`; }).join('')}</div>
+  <h2>Datas bloqueadas</h2><div class="card"><p class="sm mut">Viagem, feriado, folga. Ninguém marca nessas datas.</p>
+    ${D.bloqueios.filter(b => b >= hoje()).map(b => { const n = R.aulasDoDia(D, b).length; return `<div class="ln-dia" style="padding:8px 0"><div class="cabeca"><span><b>${esc(cap(curta(b)))}</b>${n ? `<br><span class="sm mut">${plural(n, 'aula ainda marcada', 'aulas ainda marcadas')}</span>` : ''}</span><button class="link" data-a="desbloq" data-v="${b}">Liberar</button></div></div>`; }).join('')}
+    <div class="campo"><label for="bdata">Bloquear uma data</label><input type="date" id="bdata" min="${hoje()}"></div><p class="erro" id="berro" role="alert"></p><button class="btn claro" style="margin-top:8px" data-a="bloq">Bloquear</button></div>
+  <h2>Regras das aulas</h2><div class="card">${sel('dur', 'Duração da aula', [30,40,45,50,60,90].map(v => [v, v + ' min'])).replace('class="campo"', 'class="campo" style="margin:0"')}<p class="nota" style="margin-top:16px">Daqui para baixo são valores de exemplo. A Laura é quem define.</p>
+    ${sel('intervalo', 'Intervalo entre aulas', [0,5,10,15,20,30].map(v => [v, v ? v + ' min' : 'Sem intervalo']))}
+    ${sel('desloc', 'Deslocamento antes e depois de aula presencial', [[0,'Sem intervalo'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hora']])}
+    ${sel('prazoH', 'Até quando o aluno pode cancelar ou remarcar sozinho', [[0,'Até a aula começar'],[2,'2 horas antes'],[12,'12 horas antes'],[24,'24 horas antes'],[48,'48 horas antes']])}
+    <div class="campo"><label for="c-link">Link da aula online</label><input id="c-link" data-c="cfgt" data-k="link" inputmode="url" value="${esc(D.cfg.link)}"></div>
+    <div class="campo"><label for="c-local">Local da aula presencial</label><input id="c-local" data-c="cfgt" data-k="local" value="${esc(D.cfg.local)}"></div>
+    <p class="sm mut" style="margin-top:16px">Os horários livres são montados com a duração mais o intervalo. Mudar aqui não mexe em aula já marcada.</p></div>
+  <button class="btn perigo" style="margin-top:32px" data-a="zerar">Restaurar dados de exemplo</button>`;
+}
+
+/* ---------- folhas ---------- */
+function folha(titulo, html) { $('#fc').innerHTML = `<div class="fecha"><h1 id="tf">${titulo}</h1><button class="ico" data-a="fechar" aria-label="Fechar">${ICO.x}</button></div>${html}`; if (!$('#folha').open) $('#folha').showModal(); $('#folha').scrollTop = 0; }
+const fechar = () => $('#folha').open && $('#folha').close();
+function texto(a) {
+  const q = quando(a.data), dia = q === curta(a.data) ? q : `${q} (${curta(a.data)})`;
+  return `¡Hola, ${nome(a.alunoId)}! Passando para lembrar da sua aula de espanhol: ${dia}, às ${hm(a.ini)}, ${a.modo}.\n${a.modo === 'online' ? 'Link: ' + D.cfg.link : 'Local: ' + D.cfg.local}\nSe não puder, me avisa por aqui. Laura`;
+}
+function urlZap(a) { let n = (D.alunos.find(x => x.id === a.alunoId) || {zap:''}).zap.replace(/\D/g, ''); if (n.length === 10 || n.length === 11) n = '55' + n; return 'https://wa.me/' + n + '?text=' + encodeURIComponent(texto(a)); }
+function fAula(id) {
+  const a = R.acha(D, id); if (!a) return; const prof = S.modo === 'prof', c = R.comecou(a, ag());
+  folha(prof ? esc(nome(a.alunoId)) : 'Sua aula', `<p><b>${esc(cap(quando(a.data)))}, ${hm(a.ini)} às ${hm(a.ini + a.dur)}</b></p><div class="tags">${tag(a.modo)}${a.fixa ? '<span class="tag neutra">Horário fixo</span>' : ''}${a.deFixo ? '<span class="tag neutra">Remarcada nesta semana</span>' : ''}</div>
+  ${prof ? '' : `<div style="margin-top:16px">${onde(a)}</div>`}
+  ${prof && c ? `<h2>Presença</h2><div class="seg" style="margin-top:0">${[['veio','Veio'],['falta','Faltou']].map(([v, t]) => `<button data-a="pres" data-id="${id}" data-v="${v}" aria-pressed="${a.presenca === v}">${t}</button>`).join('')}</div>${a.presenca ? `<button class="link" data-a="pres" data-id="${id}" data-v="">Desfazer presença</button>` : ''}` : ''}
+  ${prof && a.st === 'marcada' ? blocoCobr(a) : ''}
+  ${prof && !c ? `<h2>Lembrete</h2><div class="msg">${esc(texto(a))}</div><a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="${esc(urlZap(a))}">${ICO.zap} Abrir no WhatsApp</a><p class="xs mut" style="margin-top:8px">${(D.alunos.find(x => x.id === a.alunoId) || {}).zap ? 'Abre a conversa com o texto pronto.' : 'Sem número cadastrado: o WhatsApp pergunta para quem mandar.'} Nada sai sem você tocar em enviar.</p>` : ''}
+  ${c ? '' : `<div class="par" style="margin-top:24px"><button class="btn claro" data-a="remarcar" data-id="${id}">Remarcar</button><button class="btn perigo" data-a="cancelar" data-id="${id}">Cancelar aula</button></div>`}`);
+}
+function blocoCobr(a) {
+  const s = R.situacaoAula(D, a), al = a.alunoId; let h;
+  if (s === 'paga' || s === 'apagar') h = `<div class="conta" style="padding:0"><span class="g">${tcobr(a)}</span><button class="mini" data-a="pagar" data-t="aula" data-id="${a.id}" ${s === 'paga' ? 'data-off="1"' : ''}>${s === 'paga' ? 'Voltar para a pagar' : 'Marcar como paga'}</button></div>`;
+  else if (s === 'pacote') h = `<p>${D.lanc[a.id] ? 'Já descontada do pacote.' : 'Desconta 1 do pacote quando você marcar presença.'} ${textoSaldo(R.saldo(D, al))}</p>`;
+  else h = `<p>${s === 'mes' ? 'Incluída no mês.' : 'Falta não cobrada.'}</p>`;
+  return `<h2>Cobrança</h2>${h}<button class="link" data-a="plano" data-id="${al}">Ver plano e pagamentos</button>`;
+}
+function fPrazo(a) { folha('Fale com a Laura', `<p>Faltam menos de ${D.cfg.prazoH} horas para a aula de ${esc(quando(a.data))} às ${hm(a.ini)}. Nesse prazo, quem remarca ou cancela é ela.</p><div class="pilha"><button class="btn" data-a="fechar">Entendi</button></div>`); }
+const tarde = a => S.modo === 'prof' && D.cfg.tardioCobra && planoDe(a.alunoId) !== 'mes' && R.foraDoPrazo(D, a, ag());
+const notaCancela = a => { const e = D.lanc[a.id]; if (e && e.pago) return '<p class="nota">Esta aula já está paga. O pagamento fica no histórico para combinar crédito ou devolução.</p>'; if (tarde(a)) return `<p class="nota">Faltam menos de ${D.cfg.prazoH} horas. Se foi o aluno que pediu, ${planoDe(a.alunoId) === 'pacote' ? 'desconta 1 aula do pacote' : 'a aula fica a pagar'}. Se foi você, não conta.</p>`; return S.modo === 'aluno' ? '<p class="nota">Está dentro do prazo: a aula não é cobrada.</p>' : ''; };
+function fCancelar(id) {
+  const a = R.acha(D, id), e = R.podeMexer(D, a, ag(), S.modo); if (e) return e === 'prazo' ? fPrazo(a) : toast(e);
+  folha('Cancelar esta aula?', `<p>${S.modo === 'prof' ? esc(nome(a.alunoId)) + ', ' : ''}${esc(quando(a.data))} às ${hm(a.ini)}. O horário fica livre para outro aluno.</p>${a.fixa ? `<p class="nota" style="margin-top:16px">Cancela só esta semana. ${TODA[R.dow(a.data)]} às ${hm(a.ini)} continua reservado.</p>` : ''}
+  ${notaCancela(a)}
+  <div class="pilha">${tarde(a) ? `<button class="btn" style="background:var(--falta)" data-a="simcancelar" data-p="1" data-id="${id}">O aluno pediu para cancelar</button><button class="btn perigo" data-a="simcancelar" data-id="${id}">Eu preciso cancelar</button>` : `<button class="btn" style="background:var(--falta)" data-a="simcancelar" data-id="${id}">Cancelar esta aula</button>`}<button class="btn claro" data-a="fechar">Manter aula</button></div>`);
+}
+/* Cadastro: mostra a hora ocupada como desativada, em vez de deixar errar no fim. */
+let F = null;
+function opsFixo() {
+  const boas = R.livresFixo(D, F.dow, F.modo, ag()), o = boas.map(m => ({m, t:hm(m)}));
+  for (let m = 360; m + D.cfg.dur <= 1380; m += 30) { if (boas.includes(m)) continue; const c = R.choqueFixo(D, {dow:F.dow, ini:m, dur:D.cfg.dur, modo:F.modo, desde:R.inicioFixo(F.dow, m, ag())});
+    o.push({m, c, outra:true, t: hm(m) + (c ? (c.fixo ? ' · ocupado: ' : ' · aula em ' + curta(c.data) + ': ') + nome(c.alunoId) : '')}); }
+  if (!o.some(x => x.m === F.ini && !x.c)) { const l = o.filter(x => !x.c), n = l.find(x => !x.outra && x.m >= F.ini) || l[0]; F.ini = n ? n.m : null; }
+  return o;
+}
+function fForm() {
+  const o = F.fixo ? opsFixo() : [];
+  folha(F.alunoId ? 'Horário fixo de ' + esc(nome(F.alunoId)) : 'Cadastrar aluno', `${F.alunoId ? '' : `<div class="campo"><label for="fn">Nome do aluno</label><input id="fn" data-c="fn" autocomplete="off" maxlength="40" value="${esc(F.nome)}"></div>
+  <div class="campo"><label for="fz">WhatsApp (opcional)</label><input id="fz" data-c="fz" inputmode="tel" autocomplete="off" maxlength="20" value="${esc(F.zap)}"><span class="xs mut">Na demonstração, use um número seu ou deixe vazio.</span></div>
+  <p class="rot" style="margin-top:16px">Como o aluno marca</p><div class="seg" style="margin-top:4px"><button data-a="ftipo" data-v="1" aria-pressed="${F.fixo}">Horário fixo</button><button data-a="ftipo" data-v="" aria-pressed="${!F.fixo}">Quando quer</button></div>`}
+  ${F.alunoId ? '' : `<p class="rot" style="margin-top:16px">Como o aluno paga</p><div class="seg tres" style="margin-top:4px">${Object.entries(PLANO).map(([v, n]) => `<button data-a="fplano" data-v="${v}" aria-pressed="${F.plano === v}">${n}</button>`).join('')}</div>`}
+  ${F.fixo ? `<div class="seg">${['online','presencial'].map(m => `<button class="${m}" data-a="fmodo" data-v="${m}" aria-pressed="${F.modo === m}">${MODO[m]}</button>`).join('')}</div>
+  <div class="campo"><label for="fd">Dia da semana</label><select id="fd" data-c="fd">${[1,2,3,4,5,6,0].map(w => `<option value="${w}" ${F.dow === w ? 'selected' : ''}>${SEML[w]}</option>`).join('')}</select></div>
+  <div class="campo"><label for="fh">Horário</label><select id="fh" data-c="fh">${[['Livres na sua agenda', o.filter(x => !x.outra)], ['Outros horários', o.filter(x => x.outra)]].map(([g, l]) => l.length ? `<optgroup label="${g}">${l.map(x => `<option value="${x.m}" ${x.c ? 'disabled' : ''} ${x.m === F.ini ? 'selected' : ''}>${esc(x.t)}</option>`).join('')}</optgroup>` : '').join('')}</select></div>
+  ${F.ini === null ? '' : `<p class="nota" style="margin-top:16px" id="fnota">${notaFixo()}</p>`}` : ''}
+  <p class="erro" id="ferro" role="alert"></p><button class="btn" style="margin-top:16px" data-a="salvaraluno">${F.alunoId ? 'Salvar horário fixo' : 'Cadastrar'}</button>`);
+}
+const notaFixo = () => `${TODA[F.dow]} às ${hm(F.ini)} fica reservado e sai da agenda aberta. Começa ${esc(quando(R.inicioFixo(F.dow, F.ini, ag())))}.`;
+function fAluno(id) {
+  const a = D.alunos.find(x => x.id === id), fx = D.fixos.filter(f => f.alunoId === id && !f.ate), l = R.periodo(D, hoje(), 28).filter(x => x.alunoId === id && !R.comecou(x, ag())).slice(0, 3), pas = R.periodo(D, R.mais(hoje(), -60), 61).filter(x => x.alunoId === id && x.presenca);
+  folha(esc(a.nome), `<p class="mut">${a.zap ? 'WhatsApp ' + esc(a.zap) : 'Sem WhatsApp cadastrado'}</p>${pas.length ? `<p class="sm mut">Últimos 60 dias: veio em ${pas.filter(x => x.presenca === 'veio').length}, faltou em ${pas.filter(x => x.presenca === 'falta').length}</p>` : ''}
+  <h2>Cobrança</h2>${resumoPlano(id)}<button class="btn claro" style="margin-top:8px" data-a="plano" data-id="${id}">${ICO.din} Plano e pagamentos</button>
+  <h2>Horário fixo</h2>${fx.map(f => `<div class="cabeca" style="display:flex;justify-content:space-between;align-items:center"><span>${TODA[f.dow]} às ${hm(f.ini)}, ${MODO[f.modo].toLowerCase()}</span><button class="link" data-a="encerrar" data-id="${f.id}">Encerrar</button></div>`).join('') || '<p class="mut">Marca quando quer.</p>'}
+  ${l.length ? `<h2>Próximas aulas</h2>${l.map(x => `<p>${esc(cap(quando(x.data)))} às ${hm(x.ini)}, ${MODO[x.modo].toLowerCase()}</p>`).join('')}` : ''}
+  <div class="pilha"><button class="btn" data-a="avulsa" data-id="${id}">Marcar uma aula</button><button class="btn claro" data-a="novofixo" data-id="${id}">Adicionar horário fixo</button></div>`);
+}
+
+/* ---------- desenho e ações ---------- */
+const TELAS = {aulas:tAulas, marcar:tMarcar, hoje:tHoje, semana:tSemana, alunos:tAlunos, horarios:tHorarios, cobranca:tCobranca};
+const NAV = {aluno:[['aulas','Minhas aulas',ICO.casa],['marcar','Marcar',ICO.mais]], prof:[['hoje','Dia',ICO.hoje],['semana','Semana',ICO.sem],['alunos','Alunos',ICO.gente],['cobranca','Cobrança',ICO.din],['horarios','Horários',ICO.rel]]};
+function render(fica) {
+  const y = scrollY, x = $('.dias') ? $('.dias').scrollLeft : 0; $('#barra').innerHTML = '';
+  $('#app').innerHTML = TELAS[S.tela](); $('#app').classList.toggle('com-barra', S.tela === 'marcar');
+  document.querySelectorAll('.modo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.modo));
+  $('#nav').innerHTML = NAV[S.modo].map(([t, n, i]) => `<button data-a="tela" data-v="${t}" ${t === S.tela ? 'aria-current="page"' : ''}>${i}${n}</button>`).join('');
+  scrollTo(0, fica ? y : 0);
+  if ($('.dias')) { if (fica) $('.dias').scrollLeft = x; else { const e = $('.dia[aria-pressed=true]'); if (e) $('.dias').scrollLeft = e.offsetLeft - 16; } }
+}
+const ir = (tela, modo) => { if (modo) S.modo = modo; S.tela = tela; fechar(); render(); const h = $('#app h1'); if (h) h.focus({preventScroll:true}); };
+const inicio = () => S.modo === 'prof' ? 'hoje' : 'aulas';
+const depois = (e, r, msg) => { render(true); if (e.volta) { const y = $('#folha').scrollTop; fPlano(e.volta); $('#folha').scrollTop = y; } else fechar(); toast(r.erro || msg); };
+const A = {
+  modo: e => { S.pick = null; S.dia = hoje(); S.semana = 0; ir(e.v === 'prof' ? 'hoje' : 'aulas', e.v); },
+  tela: e => { S.pick = null; if (e.v === 'hoje') S.dia = hoje(); if (e.v === 'semana') S.semana = 0; ir(e.v); },
+  fechar, trocar: () => folha('Ver como qual aluno?', `<p class="sm mut" style="margin-bottom:16px">Só existe na demonstração. Na versão real, cada aluno entra e vê apenas as próprias aulas.</p><div class="lista">${D.alunos.map(a => `<button class="aula" data-a="soualuno" data-id="${a.id}"><span class="g"><b>${esc(a.nome)}</b><span class="sm mut">${D.fixos.some(f => f.alunoId === a.id && !f.ate) ? 'Tem horário fixo' : 'Marca quando quer'}</span></span></button>`).join('')}</div>`),
+  soualuno: e => { S.alunoId = e.id; ir('aulas'); },
+  aula: e => fAula(e.id),
+  entrar: () => { if (/^https?:\/\/(?!example\.com)/i.test(D.cfg.link)) open(D.cfg.link, '_blank', 'noopener'); else { fechar(); toast('Link de exemplo. Na versão real, abre a chamada de vídeo.'); } },
+  dia: e => { if (S.tela === 'marcar') { S.pick.data = e.v; S.pick.ini = null; } else S.dia = e.v; render(true); },
+  abredia: e => { S.dia = e.v; ir('hoje'); },
+  sem: e => { S.semana += +e.v; render(true); },
+  pmodo: e => { S.pick.modo = e.v; render(true); },
+  hora: e => { S.pick.ini = +e.v; render(true); },
+  desistir: () => { const p = S.pick; S.pick = null; ir(p && p.avulsa ? 'alunos' : inicio()); },
+  remarcar: e => { const a = R.acha(D, e.id), er = R.podeMexer(D, a, ag(), S.modo); if (er) return er === 'prazo' ? fPrazo(a) : toast(er); novaEscolha({modo:a.modo, remarcar:e.id, alunoId:a.alunoId}); ir('marcar'); },
+  confirmar: () => { const p = S.pick, r = muda(() => p.remarcar ? R.remarcar(D, p.remarcar, p, ag(), S.modo) : R.marcar(D, p, ag()));
+    if (r.erro) { toast(r.erro === 'prazo' ? 'O prazo para o aluno remarcar já passou.' : r.erro); return render(true); }
+    const t = `${p.remarcar ? 'Aula remarcada' : 'Aula marcada'}: ${quando(p.data)} às ${hm(p.ini)}.`; S.pick = null; if (S.modo === 'prof') S.dia = p.data > R.mais(hoje(), 13) ? S.dia : p.data; ir(inicio()); toast('¡Listo! ' + t); },
+  cancelar: e => fCancelar(e.id),
+  simcancelar: e => { const r = muda(() => R.cancelar(D, e.id, ag(), S.modo, !!e.p)); fechar(); render(true); toast(r.erro || 'Aula cancelada. O horário ficou livre.'); },
+  pres: e => { const r = muda(() => R.marcarPresenca(D, e.id, e.v, ag())); fechar(); render(true); if (r.erro) return toast(r.erro); const al = R.acha(D, e.id).alunoId, l = D.lanc[e.id], tp = l ? l.tipo : planoDe(al);
+    toast(`${nome(al)}: ${!e.v ? 'presença desfeita' : e.v === 'veio' ? 'presença marcada' : 'falta marcada'}. ${tp === 'pacote' ? textoSaldo(R.saldo(D, al)) : l && l.tipo === 'avulsa' ? (l.pago ? 'Aula já paga.' : 'Aula a pagar.') : ''}`); },
+  plano: e => fPlano(e.id),
+  filtro: e => { S.filtro = e.v; const x = $('.filtros').scrollLeft; render(true); $('.filtros').scrollLeft = x; },
+  pagar: e => { const on = !e.off, r = muda(() => e.t === 'aula' ? R.pagarAula(D, e.id, on, ag()) : e.t === 'pacote' ? R.pagarPacote(D, e.id, on, ag()) : R.marcarMes(D, e.id, on ? 'pago' : 'aberto', ag())); depois(e, r, on ? 'Marcado como pago.' : 'Voltou para em aberto.'); },
+  dispensar: e => depois(e, muda(() => e.t === 'mes' ? R.marcarMes(D, e.id, 'dispensado', ag()) : R.dispensarAula(D, e.id)), 'Feito. Não será cobrado.'),
+  tirapacote: e => depois(e, muda(() => R.tirarPacote(D, e.id)), 'Pacote removido.'),
+  addpacote: e => { const r = muda(() => R.novoPacote(D, e.id, $('#pn').valueAsNumber, $('#pv').valueAsNumber, false, ag())); if (r.erro) return $('#perro').textContent = r.erro; depois({volta:e.id}, r, 'Pacote adicionado, a pagar.'); },
+  trocaplano: e => { const r = muda(() => R.trocarPlano(D, e.id, e.v, ag())); depois({volta:e.id}, r, 'Plano: ' + PLANO[e.v] + '.'); },
+  aluno: e => fAluno(e.id),
+  novoaluno: () => { F = {nome:'', zap:'', fixo:true, modo:'online', dow:1, ini:840, plano:'avulsa'}; fForm(); },
+  novofixo: e => { F = {alunoId:e.id, fixo:true, modo:'online', dow:1, ini:840}; fForm(); },
+  avulsa: e => { novaEscolha({alunoId:e.id, avulsa:true}); ir('marcar'); },
+  fplano: e => { F.plano = e.v; fForm(); }, ftipo: e => { F.fixo = !!e.v; fForm(); }, fmodo: e => { F.modo = e.v; fForm(); },
+  salvaraluno: () => { const erro = t => $('#ferro').textContent = t;
+    if (!F.alunoId && !F.nome.trim()) { erro('Escreva o nome do aluno.'); return $('#fn').focus(); }
+    const dig = (F.zap || '').replace(/\D/g, ''); if (dig && (dig.length < 10 || dig.length > 13)) { erro('Confira o WhatsApp: precisa do DDD e do número.'); return $('#fz').focus(); }
+    if (F.fixo && F.ini === null) return erro('Não há horário livre nesse dia.');
+    const r = muda(() => { const id = F.alunoId || 'p' + (D.seq++); if (F.fixo) { const x = R.criarFixo(D, {alunoId:id, dow:F.dow, ini:F.ini, modo:F.modo}, ag()); if (x.erro) return x; } if (!F.alunoId) D.alunos.push({id, nome:F.nome.trim(), zap:F.zap.trim(), planos:[{tipo:F.plano, desde:hoje()}]}); return {ok:true}; });
+    if (r.erro) return erro(r.erro); const n = F.alunoId ? nome(F.alunoId) : F.nome.trim(); ir('alunos'); toast(F.fixo ? `${n}: ${TODA[F.dow].toLowerCase()} às ${hm(F.ini)} reservado.` : `${n} já pode marcar aulas.`); },
+  encerrar: e => { const f = D.fixos.find(x => x.id === e.id); folha('Encerrar horário fixo?', `<p>${esc(nome(f.alunoId))}, ${TODA[f.dow].toLowerCase()} às ${hm(f.ini)}. A vaga volta para a agenda aberta. As aulas que já aconteceram e as remarcadas continuam.</p><div class="pilha"><button class="btn" style="background:var(--falta)" data-a="simencerrar" data-id="${f.id}">Encerrar horário fixo</button><button class="btn claro" data-a="aluno" data-id="${f.alunoId}">Voltar</button></div>`); },
+  simencerrar: e => { muda(() => R.encerrarFixo(D, e.id, ag())); ir('alunos'); toast('Horário fixo encerrado. A vaga voltou para a agenda.'); },
+  liga: e => { muda(() => R.definirDia(D, +e.w, D.disp[e.w].length ? [] : [[540, 1080]])); render(true); },
+  tirafaixa: e => { muda(() => R.definirDia(D, +e.w, D.disp[e.w].filter((_, i) => i !== +e.i))); render(true); },
+  maisfaixa: e => { const u = D.disp[e.w][D.disp[e.w].length-1][1], a = Math.min(u + 60, 1350), r = u >= 1350 ? {erro:'Não cabe outro período neste dia.'} : muda(() => R.definirDia(D, +e.w, [...D.disp[e.w], [a, Math.min(a + 120, 1410)]])); render(true); if (r.erro) toast(r.erro); },
+  bloq: () => { const v = $('#bdata').value, r = muda(() => R.bloquear(D, v, ag())); if (r.erro) return $('#berro').textContent = r.erro; render(true); toast(r.aulas.length ? `Data bloqueada. ${plural(r.aulas.length, 'aula continua marcada', 'aulas continuam marcadas')} nesse dia.` : 'Data bloqueada.'); },
+  desbloq: e => { muda(() => R.desbloquear(D, e.v)); render(true); toast('Data liberada.'); },
+  zerar: () => folha('Restaurar os dados de exemplo?', `<p>Apaga o que foi testado neste aparelho e volta aos 15 alunos inventados.</p><div class="pilha"><button class="btn" data-a="simzerar">Restaurar</button><button class="btn claro" data-a="fechar">Deixar como está</button></div>`),
+  simzerar: () => { D = R.exemplo(ag()); salvar(); S.alunoId = D.alunos[0].id; S.dia = hoje(); ir('hoje'); toast('Dados de exemplo restaurados.'); }
+};
+const C = {
+  faixa: e => { const {w, i, p} = e.dataset, r = muda(() => { const fs = D.disp[w].map(f => [...f]); fs[i][p] = +e.value; return R.definirDia(D, +w, fs); }); render(true); if (r.erro) toast(r.erro); },
+  cfg: e => { muda(() => { D.cfg[e.dataset.k] = +e.value; }); render(true); toast('Salvo. Vale para as próximas marcações.'); },
+  cfgn: e => { const v = e.valueAsNumber, int = e.dataset.k === 'pacoteN'; if (!(v >= +e.min && v <= +e.max) || (int && v % 1)) { e.value = D.cfg[e.dataset.k]; return toast('Confira o número.'); } muda(() => { D.cfg[e.dataset.k] = v; }); render(true); toast('Salvo. Vale para os próximos lançamentos.'); },
+  venc: e => { muda(() => { D.alunos.find(a => a.id === e.dataset.id).venc = +e.value; }); depois({volta:e.dataset.id}, {}, 'Vencimento salvo.'); },
+  cfgt: e => { muda(() => { D.cfg[e.dataset.k] = e.value.trim(); }); toast('Salvo.'); },
+  fd: e => { F.dow = +e.value; fForm(); }, fh: e => { F.ini = +e.value; $('#fnota').innerHTML = notaFixo(); }
+};
+document.addEventListener('click', ev => { if (ev.target === $('#folha')) return fechar(); const b = ev.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a](b.dataset); });
+document.addEventListener('change', ev => { const f = C[ev.target.dataset.c]; if (f) f(ev.target); });
+document.addEventListener('input', ev => { if (ev.target.dataset.c === 'fn') F.nome = ev.target.value; if (ev.target.dataset.c === 'busca') { S.busca = ev.target.value; $('#listaal').innerHTML = listaAlunos(); } if (ev.target.dataset.c === 'fz') F.zap = ev.target.value; });
+addEventListener('storage', e => { if (e.key === KEY && ler()) { D = ler(); if (!$('#folha').open) render(true); } });
+/* Voltou para o app depois de um tempo: a lista de horários não pode ficar velha. */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#folha').open && !['horarios','cobranca','alunos'].includes(S.tela)) { if (!D.mexido && D.geradoEm !== hoje()) { D = R.exemplo(ag()); salvar(); S.pick = null; if (S.tela === 'marcar') S.tela = inicio(); } if (S.dia < hoje()) S.dia = hoje(); render(true); } });
+render();
+</script>
+</body>
+</html>
